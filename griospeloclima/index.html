@@ -189,7 +189,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .ig:hover{background:var(--ipe);color:var(--pinhao);border-color:var(--ipe)}
 .ig span{display:inline-block;transition:transform .2s}.ig:hover span{transform:translate(2px,-2px)}
 .vctl{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));display:grid;gap:6px;opacity:0;transition:opacity .25s;z-index:3}
-.tela:hover .vctl,.vctl.mostra,.vctl:focus-within{opacity:1}
+.retrato-m:hover .vctl,.retrato-m .vctl.mostra,.retrato-m .vctl:focus-within{opacity:1}
+.celular .play:hover span.b{transform:scale(1.08)}.celular .play .t{background:var(--pinhao);color:var(--papel);padding:5px 8px;box-shadow:2px 2px 0 rgba(0,0,0,.3)}.celular .play span.b{transition:transform .2s}
 .vctl input[type=range]{width:100%;height:16px;margin:0;accent-color:var(--ipe);cursor:pointer}
 .vctl .bts{display:flex;justify-content:space-between;gap:4px}
 .vctl button{min-width:32px;height:30px;border:0;background:rgba(244,234,219,.92);color:var(--pinhao);font:800 11px/1 var(--tit);cursor:pointer;padding:0 6px;display:grid;place-items:center}
@@ -200,8 +201,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .celular .rec::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--papel);margin-right:5px;animation:pisca 1s steps(2) infinite}
 @keyframes pisca{50%{opacity:0}}
 .celular .paisagem{position:absolute;left:50%;top:50%;width:calc(var(--cw) * 16 / 9 - 22px);height:calc(var(--cw) - 22px);transform:translate(-50%,-50%) rotate(90deg);opacity:0;background:var(--pinhao)}
-.celular .paisagem img{width:100%;height:100%;object-fit:cover;opacity:.7}
-.celular .play{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:var(--papel);font:800 12px/1.2 var(--tit);text-transform:uppercase;text-align:center}
+.celular .paisagem img{width:100%;height:100%;object-fit:cover;opacity:.7}.celular .paisagem video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.celular .paisagem,.celular .paisagem *{pointer-events:none}.celular.deitado .paisagem,.celular.deitado .paisagem *{pointer-events:auto}.celular.deitado .retrato-m,.celular.deitado .retrato-m *{pointer-events:none}
+.paisagem:hover .vctl,.paisagem .vctl.mostra,.paisagem .vctl:focus-within{opacity:1}.paisagem .vctl{opacity:0}.paisagem.tocou .play{opacity:0;visibility:hidden}.paisagem:not(.tocou) .vctl{display:none}
+.celular .play{position:absolute;inset:0;border:0;background:rgba(59,31,22,.35);cursor:pointer;transition:opacity .25s,visibility .25s;display:grid;place-items:center;align-content:center;gap:8px;color:var(--papel);font:800 12px/1.2 var(--tit);text-transform:uppercase;text-align:center}
 .celular .play span.b{width:54px;height:54px;border-radius:50%;background:var(--ipe);display:grid;place-items:center}
 .celular .play span.b::after{content:"";border-left:16px solid var(--pinhao);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
 @media(max-width:899px){.grio{padding-bottom:28px}}
@@ -234,8 +237,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
         <div class="cel-wrap">
           <div class="celular" id="celular">
             <div class="tela">
-              <div class="retrato-m tem-video" id="cel-retrato"><video id="cel-video" src="assets/video-vertical.mp4" muted playsinline loop preload="metadata" poster="assets/video-vertical-poster.webp" aria-label="Vídeo do Griôs pelo Clima"></video><div class="vctl" id="vctl"><input type="range" id="v-prog" min="0" max="100" step=".1" value="0" aria-label="Progresso do vídeo"><div class="bts"><button type="button" id="v-play"></button><button type="button" id="v-som"></button><button type="button" id="v-vel" aria-label="Velocidade">1x</button><button type="button" id="v-tela" aria-label="Tela cheia"></button></div></div><span class="rec">gravando</span></div>
-              <div class="paisagem" id="cel-paisagem"><img src="assets/video-poster.webp" alt="" width="402" height="164"><div class="play"><span class="b" aria-hidden="true"></span>Vídeo do Griôs pelo Clima</div></div>
+              <div class="retrato-m tem-video" id="cel-retrato"><video id="cel-video" src="assets/video-vertical.mp4" muted playsinline loop preload="metadata" poster="assets/video-vertical-poster.webp" aria-label="Vídeo do Griôs pelo Clima"></video><div class="vctl"><input type="range" data-a="prog" min="0" max="100" step=".1" value="0" aria-label="Progresso do vídeo"><div class="bts"><button type="button" data-a="play"></button><button type="button" data-a="som"></button><button type="button" data-a="vel" aria-label="Velocidade">1x</button><button type="button" data-a="tela" aria-label="Tela cheia"></button></div></div><span class="rec">gravando</span></div>
+              <div class="paisagem" id="cel-paisagem"><video id="inst-video" src="assets/video-institucional.mp4" playsinline preload="none" poster="assets/video-institucional-poster.webp" aria-label="Vídeo institucional do Griôs pelo Clima"></video><button class="play" id="inst-play" type="button"><span class="b" aria-hidden="true"></span><span class="t">Assista ao vídeo</span></button><div class="vctl"><input type="range" data-a="prog" min="0" max="100" step=".1" value="0" aria-label="Progresso do vídeo institucional"><div class="bts"><button type="button" data-a="play"></button><button type="button" data-a="som"></button><button type="button" data-a="vel" aria-label="Velocidade">1x</button><button type="button" data-a="tela" aria-label="Tela cheia"></button></div></div></div>
             </div>
           </div>
           <a class="ig" href="https://www.instagram.com/p/DgiimTBNLbO/" rel="noopener">Ver no Instagram <span aria-hidden="true">↗</span></a>
@@ -756,59 +759,83 @@ a.retrato:hover .ver{background:var(--jab)}
   const versao = () => document.documentElement.classList.toggle("colorida", location.hash === "#logo-colorida");
   versao(); addEventListener("hashchange", versao);
 
-  /* vídeo do celular na vertical: começa sozinho e sem som; controles aparecem ao passar o mouse ou tocar */
+  /* vídeos do celular: o vertical começa sozinho e sem som; o institucional (celular deitado) começa no play.
+     Os dois têm os mesmos controles: tocar/pausar, som baixinho, velocidade e tela cheia */
+  const ic = {play: '<svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>', pausa: '<svg viewBox="0 0 10 10"><path d="M2 1h2v8H2zM6 1h2v8H6z"/></svg>', mudo: '<svg viewBox="0 0 10 10"><path d="M1 3.5h2L6 1v8L3 6.5H1z"/><path d="M7 3l2.5 4M9.5 3L7 7" stroke="currentColor" stroke-width="1.2"/></svg>', som: '<svg viewBox="0 0 10 10"><path d="M1 3.5h2L6 1v8L3 6.5H1z"/><path d="M7.2 3.2a2.5 2.5 0 0 1 0 3.6M8.4 2a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1"/></svg>', tela: '<svg viewBox="0 0 10 10"><path d="M1 1h3v1.2H2.2V4H1zM6 1h3v3H7.8V2.2H6zM1 6h1.2v1.8H4V9H1zM7.8 6H9v3H6V7.8h1.8z"/></svg>'};
+  const somBaixo = v => { v.volume = 0; v.muted = false; if (window.gsap) gsap.to(v, {volume: .3, duration: .8}); else v.volume = .3; };
+  /* tela cheia no computador: o vídeo inteiro no centro de um fundo preto, sem mexer na página */
+  let cheia = null, origem = null, yAntes = 0, tamAntes = "";
+  const fechaCheia = () => {
+    if (!cheia || !cheia.classList.contains("on")) return;
+    const fv = cheia.querySelector("video"), v = origem;
+    v.currentTime = fv.currentTime; v.muted = fv.muted; if (!fv.muted) v.volume = Math.min(fv.volume, .3);
+    const tocando = !fv.paused; fv.pause(); cheia.classList.remove("on"); document.documentElement.style.overflow = "";
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    const volta = () => {
+      if (window.ScrollTrigger) { ScrollTrigger.config({autoRefreshEvents: "visibilitychange,DOMContentLoaded,load,resize"}); if (tamAntes !== innerWidth + "x" + innerHeight) ScrollTrigger.refresh(); }
+      window.scrollTo(0, yAntes);
+      if (v.id === "cel-video" ? !window.celDeitado : (tocando && window.celDeitado)) v.play().catch(() => {});
+    };
+    requestAnimationFrame(() => requestAnimationFrame(volta)); setTimeout(volta, 350);
+  };
+  const abreCheia = v => {
+    if (!cheia) {
+      cheia = document.createElement("div"); cheia.id = "v-cheia"; cheia.setAttribute("role", "dialog"); cheia.setAttribute("aria-label", "Vídeo em tela cheia");
+      cheia.innerHTML = '<video playsinline controls preload="auto"></video><button class="fecha" type="button" aria-label="Fechar">✕</button>';
+      document.body.appendChild(cheia);
+      cheia.querySelector(".fecha").addEventListener("click", fechaCheia);
+      addEventListener("keydown", e => { if (e.key === "Escape") fechaCheia(); });
+      document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) fechaCheia(); });
+    }
+    origem = v; const fv = cheia.querySelector("video");
+    yAntes = scrollY; tamAntes = innerWidth + "x" + innerHeight;
+    if (window.ScrollTrigger) ScrollTrigger.config({autoRefreshEvents: "DOMContentLoaded,load"});
+    const src = v.currentSrc || v.src; if (fv.getAttribute("src") !== src) fv.src = src;
+    fv.loop = v.loop; fv.currentTime = v.currentTime; fv.muted = v.muted; fv.volume = v.muted ? .3 : v.volume; fv.playbackRate = v.playbackRate;
+    v.pause(); cheia.classList.add("on"); document.documentElement.style.overflow = "hidden";
+    try { cheia.requestFullscreen?.().catch(() => {}); } catch (e) {}
+    fv.play().catch(() => {});
+  };
+  /* tela cheia no celular: a do próprio aparelho (o vídeo deitado tenta girar a tela) */
+  const nativa = v => {
+    try {
+      const p = v.requestFullscreen ? v.requestFullscreen() : (v.webkitEnterFullscreen && v.webkitEnterFullscreen());
+      if (p && p.then) p.then(() => { if (v.videoWidth > v.videoHeight) screen.orientation?.lock?.("landscape").catch(() => {}); }).catch(() => {});
+    } catch (e) {}
+  };
+  const player = (v, root) => {
+    const c = $(".vctl", root), q = a => $(`[data-a="${a}"]`, c), bp = q("play"), bm = q("som"), bv = q("vel"), bt = q("tela"), pr = q("prog");
+    const atualiza = () => { bp.innerHTML = v.paused ? ic.play : ic.pausa; bp.setAttribute("aria-label", v.paused ? "Tocar" : "Pausar"); bm.innerHTML = v.muted ? ic.mudo : ic.som; bm.setAttribute("aria-label", v.muted ? "Ligar o som" : "Tirar o som"); };
+    bt.innerHTML = ic.tela;
+    bp.addEventListener("click", () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
+    bm.addEventListener("click", () => { v.muted ? somBaixo(v) : (v.muted = true); atualiza(); });
+    const vels = [1, 1.5, 2, .5]; let vi = 0;
+    bv.addEventListener("click", () => { vi = (vi + 1) % vels.length; v.playbackRate = vels[vi]; bv.textContent = String(vels[vi]).replace(".", ",") + "x"; });
+    bt.addEventListener("click", () => { (matchMedia("(pointer: coarse)").matches || innerWidth < 900) ? nativa(v) : abreCheia(v); });
+    v.addEventListener("timeupdate", () => { if (v.duration) pr.value = v.currentTime / v.duration * 100; });
+    pr.addEventListener("input", () => { if (v.duration) v.currentTime = pr.value / 100 * v.duration; });
+    ["play", "pause", "volumechange"].forEach(ev => v.addEventListener(ev, atualiza));
+    root.addEventListener("click", e => { if (!e.target.closest(".vctl, .play")) c.classList.toggle("mostra"); });
+    atualiza();
+  };
   const vid = $("#cel-video");
   if (vid) {
-    const c = $("#vctl"), bp = $("#v-play"), bm = $("#v-som"), bv = $("#v-vel"), bf2 = $("#v-tela"), pr = $("#v-prog");
-    const ic = {play: '<svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>', pausa: '<svg viewBox="0 0 10 10"><path d="M2 1h2v8H2zM6 1h2v8H6z"/></svg>', mudo: '<svg viewBox="0 0 10 10"><path d="M1 3.5h2L6 1v8L3 6.5H1z"/><path d="M7 3l2.5 4M9.5 3L7 7" stroke="currentColor" stroke-width="1.2"/></svg>', som: '<svg viewBox="0 0 10 10"><path d="M1 3.5h2L6 1v8L3 6.5H1z"/><path d="M7.2 3.2a2.5 2.5 0 0 1 0 3.6M8.4 2a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1"/></svg>', tela: '<svg viewBox="0 0 10 10"><path d="M1 1h3v1.2H2.2V4H1zM6 1h3v3H7.8V2.2H6zM1 6h1.2v1.8H4V9H1zM7.8 6H9v3H6V7.8h1.8z"/></svg>'};
-    const atualiza = () => { bp.innerHTML = vid.paused ? ic.play : ic.pausa; bp.setAttribute("aria-label", vid.paused ? "Tocar" : "Pausar"); bm.innerHTML = vid.muted ? ic.mudo : ic.som; bm.setAttribute("aria-label", vid.muted ? "Ligar o som" : "Tirar o som"); };
-    bf2.innerHTML = ic.tela;
-    bp.addEventListener("click", () => { vid.paused ? vid.play() : vid.pause(); });
-    bm.addEventListener("click", () => { if (vid.muted) { vid.volume = 0; vid.muted = false; if (window.gsap) gsap.to(vid, {volume: .3, duration: .8}); else vid.volume = .3; } else vid.muted = true; atualiza(); });
-    const vels = [1, 1.5, 2, .5]; let vi = 0;
-    bv.addEventListener("click", () => { vi = (vi + 1) % vels.length; vid.playbackRate = vels[vi]; bv.textContent = String(vels[vi]).replace(".", ",") + "x"; });
-    /* tela cheia: no celular, a do próprio aparelho; no computador, o vídeo em 9:16 no centro de um fundo preto, sem mexer na página */
-    const nativa = () => { try { (vid.requestFullscreen ? vid.requestFullscreen() : vid.webkitEnterFullscreen && vid.webkitEnterFullscreen())?.catch?.(() => {}); } catch (e) {} };
-    let cheia = null, yAntes = 0, tamAntes = "";
-    const fechaCheia = () => {
-      if (!cheia || !cheia.classList.contains("on")) return;
-      const fv = cheia.querySelector("video");
-      vid.currentTime = fv.currentTime; vid.muted = fv.muted; if (!fv.muted) vid.volume = Math.min(fv.volume, .3);
-      fv.pause(); cheia.classList.remove("on"); document.documentElement.style.overflow = "";
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-      const volta = () => {
-        if (window.ScrollTrigger) { ScrollTrigger.config({autoRefreshEvents: "visibilitychange,DOMContentLoaded,load,resize"}); if (tamAntes !== innerWidth + "x" + innerHeight) ScrollTrigger.refresh(); }
-        window.scrollTo(0, yAntes);
-        if (!window.celDeitado) vid.play().catch(() => {});
-      };
-      requestAnimationFrame(() => requestAnimationFrame(volta)); setTimeout(volta, 350);
-    };
-    const abreCheia = () => {
-      if (!cheia) {
-        cheia = document.createElement("div"); cheia.id = "v-cheia"; cheia.setAttribute("role", "dialog"); cheia.setAttribute("aria-label", "Vídeo em tela cheia");
-        cheia.innerHTML = '<video playsinline controls preload="auto"></video><button class="fecha" type="button" aria-label="Fechar">✕</button>';
-        document.body.appendChild(cheia);
-        cheia.querySelector(".fecha").addEventListener("click", fechaCheia);
-        addEventListener("keydown", e => { if (e.key === "Escape") fechaCheia(); });
-        document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) fechaCheia(); });
-      }
-      const fv = cheia.querySelector("video");
-      yAntes = scrollY; tamAntes = innerWidth + "x" + innerHeight;
-      if (window.ScrollTrigger) ScrollTrigger.config({autoRefreshEvents: "DOMContentLoaded,load"});
-      if (fv.src !== vid.currentSrc) fv.src = vid.currentSrc || vid.src;
-      fv.currentTime = vid.currentTime; fv.muted = vid.muted; fv.volume = vid.muted ? .3 : vid.volume; fv.playbackRate = vid.playbackRate;
-      vid.pause(); cheia.classList.add("on"); document.documentElement.style.overflow = "hidden";
-      try { cheia.requestFullscreen?.().catch(() => {}); } catch (e) {}
-      fv.play().catch(() => {});
-    };
-    bf2.addEventListener("click", () => { (matchMedia("(pointer: coarse)").matches || innerWidth < 900) ? nativa() : abreCheia(); });
-    vid.addEventListener("timeupdate", () => { if (vid.duration) pr.value = vid.currentTime / vid.duration * 100; });
-    pr.addEventListener("input", () => { if (vid.duration) vid.currentTime = pr.value / 100 * vid.duration; });
-    ["play", "pause", "volumechange"].forEach(ev => vid.addEventListener(ev, atualiza));
-    $(".celular .tela").addEventListener("click", e => { if (!e.target.closest(".vctl")) c.classList.toggle("mostra"); });
-    atualiza();
+    player(vid, $("#cel-retrato"));
     new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !window.celDeitado) vid.play().catch(() => {}); else vid.pause(); }), {threshold: .4}).observe(vid);
   }
+  const inst = $("#inst-video");
+  if (inst) {
+    const caixa = $("#cel-paisagem");
+    player(inst, caixa);
+    $("#inst-play").addEventListener("click", () => { caixa.classList.add("tocou"); inst.preload = "auto"; somBaixo(inst); inst.play().catch(() => { inst.muted = true; inst.play().catch(() => {}); }); });
+    inst.addEventListener("ended", () => { caixa.classList.remove("tocou"); inst.currentTime = 0; });
+    new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) inst.pause(); }), {threshold: .2}).observe(inst);
+  }
+  /* celular deitado ou em pé: troca qual vídeo responde ao toque */
+  window.deita = on => {
+    window.celDeitado = on; $("#celular")?.classList.toggle("deitado", on);
+    if (on) vid?.pause(); else { inst?.pause(); vid?.play().catch(() => {}); }
+  };
 
   /* pra quem é: teste rápido */
   const resp = {};
@@ -865,7 +892,7 @@ a.retrato:hover .ver{background:var(--jab)}
         if (itens.length) tl.from(itens, {opacity: 0, x: 30, stagger: .15, duration: .4});
         tl.to({}, {duration: .4});
       });
-      tl.to("#celular", {rotation: -90, scale: 1.25, duration: .8, ease: "power2.inOut", onStart: () => { window.celDeitado = true; $("#cel-video")?.pause(); }, onReverseComplete: () => { window.celDeitado = false; $("#cel-video")?.play().catch(() => {}); }})
+      tl.to("#celular", {rotation: -90, scale: 1.25, duration: .8, ease: "power2.inOut", onStart: () => deita(true), onReverseComplete: () => deita(false)})
         .to("#cel-retrato", {opacity: 0, duration: .3}, "<.15").to("#cel-paisagem", {opacity: 1, duration: .3}, "<.1")
         .to({}, {duration: .6});
       return () => gsap.set(["#cenas", ...cenas], {clearProps: "all"});
@@ -876,7 +903,7 @@ a.retrato:hover .ver{background:var(--jab)}
       const cel = $("#celular"), escala = () => Math.min(1.15, (innerWidth - 32) / cel.offsetHeight);
       const t = gsap.timeline({scrollTrigger: {trigger: ".cel-wrap", start: "center center", end: () => "+=" + Math.round(innerHeight * 1.3), pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true}});
       t.to({}, {duration: 1.4})
-       .to("#celular", {rotation: -90, scale: escala, duration: .8, ease: "power2.inOut", onStart: () => { window.celDeitado = true; $("#cel-video")?.pause(); }, onReverseComplete: () => { window.celDeitado = false; $("#cel-video")?.play().catch(() => {}); }})
+       .to("#celular", {rotation: -90, scale: escala, duration: .8, ease: "power2.inOut", onStart: () => deita(true), onReverseComplete: () => deita(false)})
        .to("#cel-retrato", {opacity: 0, duration: .35}, "<.15").to("#cel-paisagem", {opacity: 1, duration: .35}, "<.15")
        .to({}, {duration: .4});
     });
