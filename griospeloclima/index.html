@@ -48,6 +48,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .btn-a{background:var(--jab);color:var(--papel)}.btn-a:hover{background:var(--quar);color:var(--pinhao)}
 .btn-b{background:var(--ipe);color:var(--pinhao)}.btn-b:hover{background:var(--horta)}
 .btn-c{background:var(--papel);color:var(--pinhao)}.btn-c:hover{background:var(--tubo)}
+.btn-d{background:var(--horta);color:var(--pinhao)}.btn-d:hover{background:var(--tubo)}
 .btn[aria-disabled=true]{background:#ddd0bd;color:#6b5a50;box-shadow:none;pointer-events:none}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -148,6 +149,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       <div class="ctas">
         <a class="btn btn-a" href="https://forms.gle/NFgYTyCwgEvBoDp59" target="_blank" rel="noopener" data-cta>Inscreva-se aqui</a>
         <a class="btn btn-c" href="#apoie">Quero apoiar</a>
+        <a class="btn btn-d" href="https://www.instagram.com/dizaterra" target="_blank" rel="noopener" data-grupo>Entrar no grupo</a>
       </div>
     </div>
   </div>
@@ -177,38 +179,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .verbos li{display:flex;align-items:center;gap:12px;font:500 clamp(17px,1.6vw,20px)/1.3 var(--txt)}
 .verbos li b{font-weight:700;color:var(--ipe)}
 .verbos .el{width:26px;height:26px;color:var(--c)}
-.cel-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:14px 0 6px}
-.celular{--cw:170px;position:relative;width:var(--cw);aspect-ratio:9/16;background:var(--pinhao);border-radius:30px;padding:11px;box-shadow:8px 8px 0 rgba(0,0,0,.25)}
-.celular .tela{position:relative;height:100%;border-radius:20px;overflow:hidden;background:var(--tubo)}
-.celular .retrato-m{position:absolute;inset:0}
-.celular .retrato-m img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
-.celular .retrato-m video{width:100%;height:100%;object-fit:cover;display:block;background:var(--pinhao)}
-.tem-video .rec{display:none}
-.cel-wrap{position:relative}
-.ig{position:relative;white-space:nowrap;font:800 12px/1 var(--tit);text-transform:uppercase;color:var(--papel);text-decoration:none;padding:10px 12px;border:2px solid var(--papel);transition:background-color .2s,color .2s}
-.ig:hover{background:var(--ipe);color:var(--pinhao);border-color:var(--ipe)}
-.ig span{display:inline-block;transition:transform .2s}.ig:hover span{transform:translate(2px,-2px)}
+.cel-wrap{display:flex;justify-content:center;padding:6px 0 4px}
+.celular{position:relative;width:min(100%,460px);background:var(--pinhao);border-radius:26px;padding:11px 13px;box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+.celular::before{content:"";position:absolute;left:5px;top:50%;width:3px;height:34px;margin-top:-17px;border-radius:3px;background:rgba(244,234,219,.18)}
+.celular .tela{position:relative;aspect-ratio:16/9;border-radius:15px;overflow:hidden;background:#000}
+.celular video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .vctl{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));display:grid;gap:6px;opacity:0;transition:opacity .25s;z-index:3}
-.retrato-m:hover .vctl,.retrato-m .vctl.mostra,.retrato-m .vctl:focus-within{opacity:1}
-.celular .play:hover span.b{transform:scale(1.08)}.celular .play .t{background:var(--pinhao);color:var(--papel);padding:5px 8px;box-shadow:2px 2px 0 rgba(0,0,0,.3)}.celular .play span.b{transition:transform .2s}
+.tela:hover .vctl,.vctl.mostra,.vctl:focus-within{opacity:1}
 .vctl input[type=range]{width:100%;height:16px;margin:0;accent-color:var(--ipe);cursor:pointer}
 .vctl .bts{display:flex;justify-content:space-between;gap:4px}
 .vctl button{min-width:32px;height:30px;border:0;background:rgba(244,234,219,.92);color:var(--pinhao);font:800 11px/1 var(--tit);cursor:pointer;padding:0 6px;display:grid;place-items:center}
 .vctl button:hover{background:var(--ipe)}
 .vctl svg{width:14px;height:14px;fill:currentColor}
-#v-cheia{position:fixed;inset:0;z-index:200;background:#000;display:none;place-items:center}#v-cheia.on{display:grid}#v-cheia video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}#v-cheia .fecha{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;background:rgba(244,234,219,.92);color:#3B1F16;font:900 20px/1 var(--tit);cursor:pointer}#v-cheia .fecha:hover{background:var(--ipe)}
-.celular .rec{position:absolute;left:10px;top:10px;background:var(--terra);color:var(--papel);font:800 11px/1 var(--tit);padding:5px 7px;text-transform:uppercase}
-.celular .rec::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--papel);margin-right:5px;animation:pisca 1s steps(2) infinite}
-@keyframes pisca{50%{opacity:0}}
-.celular .paisagem{position:absolute;left:50%;top:50%;width:calc(var(--cw) * 16 / 9 - 22px);height:calc(var(--cw) - 22px);transform:translate(-50%,-50%) rotate(90deg);opacity:0;background:var(--pinhao)}
-.celular .paisagem img{width:100%;height:100%;object-fit:cover;opacity:.7}.celular .paisagem video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-.celular .paisagem,.celular .paisagem *{pointer-events:none}.celular.deitado .paisagem,.celular.deitado .paisagem *{pointer-events:auto}.celular.deitado .retrato-m,.celular.deitado .retrato-m *{pointer-events:none}
-.paisagem:hover .vctl,.paisagem .vctl.mostra,.paisagem .vctl:focus-within{opacity:1}.paisagem .vctl{opacity:0}.paisagem.tocou .play{opacity:0;visibility:hidden}.paisagem:not(.tocou) .vctl{display:none}
-.celular .play{position:absolute;inset:0;border:0;background:rgba(59,31,22,.35);cursor:pointer;transition:opacity .25s,visibility .25s;display:grid;place-items:center;align-content:center;gap:8px;color:var(--papel);font:800 12px/1.2 var(--tit);text-transform:uppercase;text-align:center}
-.celular .play span.b{width:54px;height:54px;border-radius:50%;background:var(--ipe);display:grid;place-items:center}
+.ativa-som{position:absolute;left:10px;top:10px;z-index:4;display:none;align-items:center;gap:6px;border:0;padding:7px 10px;background:var(--ipe);color:var(--pinhao);font:800 11px/1 var(--tit);text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.35);animation:pulsa 1.6s ease-in-out infinite}
+.ativa-som svg{width:14px;height:14px;fill:currentColor}
+.tela.sem-som .ativa-som{display:inline-flex}
+.celular .play{position:absolute;inset:0;z-index:5;border:0;background:rgba(59,31,22,.35);cursor:pointer;display:none;place-items:center;align-content:center;gap:8px;color:var(--papel);font:800 12px/1.2 var(--tit);text-transform:uppercase;text-align:center}
+.tela.parado .play{display:grid}.tela.parado .vctl{display:none}
+.celular .play span.b{width:54px;height:54px;border-radius:50%;background:var(--ipe);display:grid;place-items:center;transition:transform .2s}
+.celular .play:hover span.b{transform:scale(1.08)}
 .celular .play span.b::after{content:"";border-left:16px solid var(--pinhao);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.celular .play .t{background:var(--pinhao);color:var(--papel);padding:5px 8px;box-shadow:2px 2px 0 rgba(0,0,0,.3)}
+#v-cheia{position:fixed;inset:0;z-index:200;background:#000;display:none;place-items:center}#v-cheia.on{display:grid}#v-cheia video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}#v-cheia .fecha{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;background:rgba(244,234,219,.92);color:#3B1F16;font:900 20px/1 var(--tit);cursor:pointer}#v-cheia .fecha:hover{background:var(--ipe)}
 @media(max-width:899px){.grio{padding-bottom:28px}}
-@media(min-width:900px){.cel-wrap{height:440px;gap:0;padding:0 0 40px;display:grid;place-items:center}.ig{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}.grio{min-height:calc(100svh - var(--topo));display:flex;align-items:center}.grio .wrap{width:100%}.celular{--cw:210px}.cena{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);padding:0}}
+@media(min-width:900px){.grio{min-height:calc(100svh - var(--topo));display:flex;align-items:center}.grio .wrap{width:100%}.cel-wrap{padding:0}.celular{width:100%;max-width:560px}.cena{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);padding:0}}
 </style>
 <section class="band grio" id="o-que-e" aria-labelledby="h-grio">
   <div class="wrap">
@@ -236,12 +230,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
         </div>
         <div class="cel-wrap">
           <div class="celular" id="celular">
-            <div class="tela">
-              <div class="retrato-m tem-video" id="cel-retrato"><video id="cel-video" src="assets/video-vertical.mp4" muted playsinline loop preload="metadata" poster="assets/video-vertical-poster.webp" aria-label="Vídeo do Griôs pelo Clima"></video><div class="vctl"><input type="range" data-a="prog" min="0" max="100" step=".1" value="0" aria-label="Progresso do vídeo"><div class="bts"><button type="button" data-a="play"></button><button type="button" data-a="som"></button><button type="button" data-a="vel" aria-label="Velocidade">1x</button><button type="button" data-a="tela" aria-label="Tela cheia"></button></div></div><span class="rec">gravando</span></div>
-              <div class="paisagem" id="cel-paisagem"><video id="inst-video" src="assets/video-institucional.mp4?v=2" playsinline preload="none" poster="assets/video-institucional-poster.webp?v=2" aria-label="Vídeo institucional do Griôs pelo Clima"></video><button class="play" id="inst-play" type="button"><span class="b" aria-hidden="true"></span><span class="t">Assista ao vídeo</span></button><div class="vctl"><input type="range" data-a="prog" min="0" max="100" step=".1" value="0" aria-label="Progresso do vídeo institucional"><div class="bts"><button type="button" data-a="play"></button><button type="button" data-a="som"></button><button type="button" data-a="vel" aria-label="Velocidade">1x</button><button type="button" data-a="tela" aria-label="Tela cheia"></button></div></div></div>
-            </div>
+            <div class="tela" id="cel-tela"><video id="inst-video" src="assets/video-institucional.mp4?v=2" playsinline preload="metadata" poster="assets/video-institucional-poster.webp?v=2" aria-label="Vídeo institucional do Griôs pelo Clima"></video><button class="play" id="inst-play" type="button"><span class="b" aria-hidden="true"></span><span class="t">Assista ao vídeo</span></button><button class="ativa-som" id="inst-som" type="button"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5h2L6 1v8L3 6.5H1z"/><path d="M7.2 3.2a2.5 2.5 0 0 1 0 3.6M8.4 2a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1"/></svg>Ativar som</button><div class="vctl"><input type="range" data-a="prog" min="0" max="100" step=".1" value="0" aria-label="Progresso do vídeo institucional"><div class="bts"><button type="button" data-a="play"></button><button type="button" data-a="som"></button><button type="button" data-a="vel" aria-label="Velocidade">1x</button><button type="button" data-a="tela" aria-label="Tela cheia"></button></div></div></div>
           </div>
-          <a class="ig" href="https://www.instagram.com/p/DgiimTBNLbO/" rel="noopener">Ver no Instagram <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -528,7 +518,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     </ol>
     <div class="insc-ctas">
       <a class="btn btn-a" id="btn-form" href="https://forms.gle/NFgYTyCwgEvBoDp59" target="_blank" rel="noopener">Inscreva-se aqui</a>
-      <a class="btn btn-c" href="https://drive.google.com/file/d/1pV12msLtPvVRe7A-jPH5jFHZypbtz41e/view" rel="noopener">Ler o edital</a>
+      <a class="btn btn-c" href="https://drive.google.com/file/d/1pV12msLtPvVRe7A-jPH5jFHZypbtz41e/view" target="_blank" rel="noopener">Acessar o edital</a>
+      <a class="btn btn-d" href="https://www.instagram.com/dizaterra" target="_blank" rel="noopener" data-grupo>Entrar no grupo</a>
     </div>
     <p class="aviso" id="aviso-form" hidden></p>
   </div>
@@ -645,16 +636,16 @@ a.retrato:hover .ver{background:var(--jab)}
     <p class="dica">Abra cada caixa e veja como você pode somar:</p>
     <div class="grupos">
       <details class="grupo" open style="--c:var(--terra);--t:var(--papel)"><summary><svg class="el" aria-hidden="true"><use href="#el-sol"/></svg>Com o seu saber<span class="mais" aria-hidden="true"></span></summary><ul>
-        <li>Participar de uma mesa temática ou conduzir uma estação artística nas oficinas</li>
-        <li>Indicar ou ser um mestre ou mestra da tradição oral</li>
-        <li>Ser voluntário(a) na cobertura de stories, na cozinha, na logística ou na monitoria, e ganhar certificado de horas</li></ul></details>
+        <li><strong>Participar de uma mesa temática</strong> ou conduzir uma estação artística nas oficinas</li>
+        <li><strong>Indicar ou ser um mestre ou mestra</strong> da tradição oral</li>
+        <li><strong>Ser voluntário(a)</strong> na cobertura de stories, na cozinha, na logística ou na monitoria, e ganhar certificado de horas</li></ul></details>
       <details class="grupo" style="--c:var(--erva);--t:var(--papel)"><summary><svg class="el" aria-hidden="true"><use href="#el-flor"/></svg>Com recursos<span class="mais" aria-hidden="true"></span></summary><ul>
-        <li>Patrocinar o café, o almoço, o kit do participante, o equipamento de produção ou a formatura</li>
-        <li>Oferecer um produto ou serviço profissional</li>
-        <li>Investir na 2ª edição</li></ul></details>
+        <li><strong>Patrocinar</strong> o café, o almoço, o kit do participante, o equipamento de produção ou a formatura</li>
+        <li><strong>Oferecer um produto ou serviço</strong> profissional</li>
+        <li><strong>Investir na 2ª edição</strong></li></ul></details>
       <details class="grupo" style="--c:var(--jab);--t:var(--papel)"><summary><svg class="el" aria-hidden="true"><use href="#el-raio"/></svg>Com a sua rede<span class="mais" aria-hidden="true"></span></summary><ul>
-        <li>Divulgar o edital na sua instituição, coletivo ou rede</li>
-        <li>Ser parceiro(a) de conteúdo</li></ul></details>
+        <li><strong>Divulgar o edital</strong> na sua instituição, coletivo ou rede</li>
+        <li><strong>Ser parceiro(a) de conteúdo</strong></li></ul></details>
     </div>
     <div class="contato-apoio">
       <a class="btn btn-a" href="https://forms.gle/tBHToqhUHovoouGf9" target="_blank" rel="noopener">Quero apoiar</a>
@@ -711,6 +702,7 @@ a.retrato:hover .ver{background:var(--jab)}
       <ul class="links">
         <li><a href="https://drive.google.com/file/d/1pV12msLtPvVRe7A-jPH5jFHZypbtz41e/view" target="_blank" rel="noopener">Edital completo</a></li>
         <li><a href="https://forms.gle/NFgYTyCwgEvBoDp59" target="_blank" rel="noopener">Inscrição</a></li>
+        <li><a href="https://www.instagram.com/dizaterra" target="_blank" rel="noopener" data-grupo>Grupo</a></li>
         <li><a href="https://forms.gle/tBHToqhUHovoouGf9" target="_blank" rel="noopener">Apoio</a></li>
         <li><a href="https://drive.google.com/file/d/1Tw8aTN8aO0-cEd9aw0wvch1aSM7lztP5/view?usp=sharing" target="_blank" rel="noopener">Mídia kit</a></li>
       </ul>
@@ -761,24 +753,32 @@ a.retrato:hover .ver{background:var(--jab)}
   const versao = () => document.documentElement.classList.toggle("colorida", location.hash === "#logo-colorida");
   versao(); addEventListener("hashchange", versao);
 
-  /* vídeos do celular: o vertical começa sozinho e sem som; o institucional (celular deitado) começa no play.
-     Os dois têm os mesmos controles: tocar/pausar, som baixinho, velocidade e tela cheia */
+  /* vídeo institucional no celular deitado: começa sozinho quando aparece na tela, com som baixo (30%).
+     Se o navegador não deixar tocar com som antes de a pessoa tocar na página, ele começa mudo
+     com o botão "Ativar som", e o som liga no primeiro toque ou clique da pessoa. */
   const ic = {play: '<svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>', pausa: '<svg viewBox="0 0 10 10"><path d="M2 1h2v8H2zM6 1h2v8H6z"/></svg>', mudo: '<svg viewBox="0 0 10 10"><path d="M1 3.5h2L6 1v8L3 6.5H1z"/><path d="M7 3l2.5 4M9.5 3L7 7" stroke="currentColor" stroke-width="1.2"/></svg>', som: '<svg viewBox="0 0 10 10"><path d="M1 3.5h2L6 1v8L3 6.5H1z"/><path d="M7.2 3.2a2.5 2.5 0 0 1 0 3.6M8.4 2a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1"/></svg>', tela: '<svg viewBox="0 0 10 10"><path d="M1 1h3v1.2H2.2V4H1zM6 1h3v3H7.8V2.2H6zM1 6h1.2v1.8H4V9H1zM7.8 6H9v3H6V7.8h1.8z"/></svg>'};
   const somBaixo = v => { v.volume = 0; v.muted = false; if (window.gsap) gsap.to(v, {volume: .3, duration: .8}); else v.volume = .3; };
+  /* enquanto o vídeo está em tela cheia, a página não recalcula nada; ao voltar, ela volta para o mesmo ponto */
+  let yAntes = 0, tamAntes = "", emCheia = false;
+  const congela = () => { if (emCheia) return; emCheia = true; yAntes = scrollY; tamAntes = innerWidth + "x" + innerHeight; if (window.ScrollTrigger) ScrollTrigger.config({autoRefreshEvents: "DOMContentLoaded,load"}); };
+  const descongela = depois => {
+    if (!emCheia) return; emCheia = false;
+    try { screen.orientation?.unlock?.(); } catch (e) {}
+    const volta = () => {
+      if (window.ScrollTrigger) { ScrollTrigger.config({autoRefreshEvents: "visibilitychange,DOMContentLoaded,load,resize"}); if (tamAntes !== innerWidth + "x" + innerHeight) ScrollTrigger.refresh(); }
+      window.scrollTo(0, yAntes); depois && depois();
+    };
+    setTimeout(volta, 120); setTimeout(() => { if (tamAntes !== innerWidth + "x" + innerHeight) { ScrollTrigger?.refresh(); window.scrollTo(0, yAntes); } }, 700);
+  };
   /* tela cheia no computador: o vídeo inteiro no centro de um fundo preto, sem mexer na página */
-  let cheia = null, origem = null, yAntes = 0, tamAntes = "";
+  let cheia = null, origem = null;
   const fechaCheia = () => {
     if (!cheia || !cheia.classList.contains("on")) return;
     const fv = cheia.querySelector("video"), v = origem;
     v.currentTime = fv.currentTime; v.muted = fv.muted; if (!fv.muted) v.volume = Math.min(fv.volume, .3);
     const tocando = !fv.paused; fv.pause(); cheia.classList.remove("on"); document.documentElement.style.overflow = "";
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    const volta = () => {
-      if (window.ScrollTrigger) { ScrollTrigger.config({autoRefreshEvents: "visibilitychange,DOMContentLoaded,load,resize"}); if (tamAntes !== innerWidth + "x" + innerHeight) ScrollTrigger.refresh(); }
-      window.scrollTo(0, yAntes);
-      if (v.id === "cel-video" ? !window.celDeitado : (tocando && window.celDeitado)) v.play().catch(() => {});
-    };
-    requestAnimationFrame(() => requestAnimationFrame(volta)); setTimeout(volta, 350);
+    descongela(() => { if (tocando) v.play().catch(() => {}); });
   };
   const abreCheia = v => {
     if (!cheia) {
@@ -790,20 +790,20 @@ a.retrato:hover .ver{background:var(--jab)}
       document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) fechaCheia(); });
     }
     origem = v; const fv = cheia.querySelector("video");
-    yAntes = scrollY; tamAntes = innerWidth + "x" + innerHeight;
-    if (window.ScrollTrigger) ScrollTrigger.config({autoRefreshEvents: "DOMContentLoaded,load"});
+    congela();
     const src = v.currentSrc || v.src; if (fv.getAttribute("src") !== src) fv.src = src;
-    fv.loop = v.loop; fv.currentTime = v.currentTime; fv.muted = v.muted; fv.volume = v.muted ? .3 : v.volume; fv.playbackRate = v.playbackRate;
+    fv.currentTime = v.currentTime; fv.muted = v.muted; fv.volume = v.muted ? .3 : v.volume; fv.playbackRate = v.playbackRate;
     v.pause(); cheia.classList.add("on"); document.documentElement.style.overflow = "hidden";
     try { cheia.requestFullscreen?.().catch(() => {}); } catch (e) {}
     fv.play().catch(() => {});
   };
-  /* tela cheia no celular: a do próprio aparelho (o vídeo deitado tenta girar a tela) */
+  /* tela cheia no celular: a do próprio aparelho */
   const nativa = v => {
+    congela();
     try {
       const p = v.requestFullscreen ? v.requestFullscreen() : (v.webkitEnterFullscreen && v.webkitEnterFullscreen());
-      if (p && p.then) p.then(() => { if (v.videoWidth > v.videoHeight) screen.orientation?.lock?.("landscape").catch(() => {}); }).catch(() => {});
-    } catch (e) {}
+      if (p && p.then) p.then(() => screen.orientation?.lock?.("landscape").catch(() => {})).catch(() => descongela());
+    } catch (e) { descongela(); }
   };
   const player = (v, root) => {
     const c = $(".vctl", root), q = a => $(`[data-a="${a}"]`, c), bp = q("play"), bm = q("som"), bv = q("vel"), bt = q("tela"), pr = q("prog");
@@ -817,27 +817,39 @@ a.retrato:hover .ver{background:var(--jab)}
     v.addEventListener("timeupdate", () => { if (v.duration) pr.value = v.currentTime / v.duration * 100; });
     pr.addEventListener("input", () => { if (v.duration) v.currentTime = pr.value / 100 * v.duration; });
     ["play", "pause", "volumechange"].forEach(ev => v.addEventListener(ev, atualiza));
-    root.addEventListener("click", e => { if (!e.target.closest(".vctl, .play")) c.classList.toggle("mostra"); });
+    root.addEventListener("click", e => { if (!e.target.closest(".vctl, .play, .ativa-som")) c.classList.toggle("mostra"); });
     atualiza();
   };
-  const vid = $("#cel-video");
-  if (vid) {
-    player(vid, $("#cel-retrato"));
-    new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !window.celDeitado) vid.play().catch(() => {}); else vid.pause(); }), {threshold: .4}).observe(vid);
-  }
   const inst = $("#inst-video");
   if (inst) {
-    const caixa = $("#cel-paisagem");
-    player(inst, caixa);
-    $("#inst-play").addEventListener("click", () => { caixa.classList.add("tocou"); inst.preload = "auto"; somBaixo(inst); inst.play().catch(() => { inst.muted = true; inst.play().catch(() => {}); }); });
-    inst.addEventListener("ended", () => { caixa.classList.remove("tocou"); inst.currentTime = 0; });
-    new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) inst.pause(); }), {threshold: .2}).observe(inst);
+    const tela = $("#cel-tela");
+    player(inst, tela);
+    let pausouSozinha = false, acabou = false, visivel = false, ativa = !matchMedia("(min-width: 900px)").matches;
+    inst.addEventListener("pause", () => { if (!inst.ended && visivel && ativa && !emCheia && !document.hidden) pausouSozinha = true; });
+    inst.addEventListener("play", () => { pausouSozinha = false; acabou = false; tela.classList.remove("parado"); });
+    const toca = () => {
+      if (pausouSozinha || acabou || emCheia) return;
+      if (inst.muted && tela.classList.contains("sem-som")) { inst.play().catch(() => tela.classList.add("parado")); return; }
+      inst.volume = .3; inst.muted = false;
+      inst.play().catch(() => { inst.muted = true; tela.classList.add("sem-som"); inst.play().catch(() => tela.classList.add("parado")); });
+    };
+    const decide = () => { if (visivel && ativa) toca(); else if (!inst.paused && !emCheia) { inst.pause(); pausouSozinha = false; } };
+    window.celAtivo = on => { ativa = on; decide(); };
+    new IntersectionObserver(es => es.forEach(en => { visivel = en.isIntersecting; decide(); }), {threshold: .5}).observe(tela);
+    const ligaSom = () => {
+      if (navigator.userActivation && !navigator.userActivation.isActive) return;
+      tela.classList.remove("sem-som"); somBaixo(inst);
+      setTimeout(() => { if (inst.paused && !acabou && visivel && ativa) { inst.muted = true; tela.classList.add("sem-som"); pausouSozinha = false; inst.play().catch(() => {}); } }, 120);
+    };
+    $("#inst-som").addEventListener("click", e => { e.stopPropagation(); ligaSom(); });
+    ["click", "touchend", "keydown"].forEach(ev => addEventListener(ev, e => { if (tela.classList.contains("sem-som") && !inst.paused && !e.target.closest?.("#inst-som")) ligaSom(); }, {capture: true, passive: true}));
+    inst.addEventListener("volumechange", () => { if (!inst.muted) tela.classList.remove("sem-som"); });
+    $("#inst-play").addEventListener("click", () => { acabou = false; pausouSozinha = false; inst.currentTime = inst.ended ? 0 : inst.currentTime; somBaixo(inst); tela.classList.remove("parado", "sem-som"); inst.play().catch(() => {}); });
+    inst.addEventListener("ended", () => { acabou = true; tela.classList.add("parado"); });
+    inst.addEventListener("webkitbeginfullscreen", congela);
+    inst.addEventListener("webkitendfullscreen", () => descongela());
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !(cheia && cheia.classList.contains("on"))) descongela(); });
   }
-  /* celular deitado ou em pé: troca qual vídeo responde ao toque */
-  window.deita = on => {
-    window.celDeitado = on; $("#celular")?.classList.toggle("deitado", on);
-    if (on) vid?.pause(); else { inst?.pause(); vid?.play().catch(() => {}); }
-  };
 
   /* pra quem é: teste rápido */
   const resp = {};
@@ -887,27 +899,20 @@ a.retrato:hover .ver{background:var(--jab)}
       gsap.set("#cenas", {position: "relative", height: "min(calc(100svh - 220px), 520px)"});
       gsap.set(cenas, {position: "absolute", inset: 0, opacity: 0, y: 50});
       gsap.set(cenas[0], {opacity: 1, y: 0});
-      const tl = gsap.timeline({scrollTrigger: {trigger: "#o-que-e", start: "top top+=" + 60, end: "+=2600", pin: true, scrub: .8, anticipatePin: 1}});
+      const tl = gsap.timeline({scrollTrigger: {trigger: "#o-que-e", start: "top top+=" + 60, end: "+=2200", pin: true, scrub: .8, anticipatePin: 1,
+        onUpdate: self => window.celAtivo?.(self.progress * tl.duration() >= (tl.labels.cena2 || 0) - .1), onLeave: () => window.celAtivo?.(true), onLeaveBack: () => window.celAtivo?.(false)}});
       cenas.forEach((c, i) => {
         if (i > 0) tl.to(cenas[i - 1], {opacity: 0, y: -50, duration: .5}).to(c, {opacity: 1, y: 0, duration: .5}, "<.2");
+        if (i === 2) tl.addLabel("cena2", "<");
         const itens = $$(".lugares li, .verbos li", c);
         if (itens.length) tl.from(itens, {opacity: 0, x: 30, stagger: .15, duration: .4});
         tl.to({}, {duration: .4});
       });
-      tl.to("#celular", {rotation: -90, scale: 1.25, duration: .8, ease: "power2.inOut", onStart: () => deita(true), onReverseComplete: () => deita(false)})
-        .to("#cel-retrato", {opacity: 0, duration: .3}, "<.15").to("#cel-paisagem", {opacity: 1, duration: .3}, "<.1")
-        .to({}, {duration: .6});
-      return () => gsap.set(["#cenas", ...cenas], {clearProps: "all"});
+      tl.to({}, {duration: .8});
+      return () => { gsap.set(["#cenas", ...cenas], {clearProps: "all"}); window.celAtivo?.(true); };
     });
     mm.add("(max-width: 899px)", () => {
       $$("#cenas .cena").forEach(c => gsap.from(c.children, {y: 30, opacity: 0, stagger: .12, duration: .6, scrollTrigger: {trigger: c, start: "top 82%"}}));
-      /* o celular para no meio da tela: primeiro dá pra ver o vídeo e mexer nos botões, só depois ele vira */
-      const cel = $("#celular"), escala = () => Math.min(1.15, (innerWidth - 32) / cel.offsetHeight);
-      const t = gsap.timeline({scrollTrigger: {trigger: ".cel-wrap", start: "center center", end: () => "+=" + Math.round(innerHeight * 1.3), pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true}});
-      t.to({}, {duration: 1.4})
-       .to("#celular", {rotation: -90, scale: escala, duration: .8, ease: "power2.inOut", onStart: () => deita(true), onReverseComplete: () => deita(false)})
-       .to("#cel-retrato", {opacity: 0, duration: .35}, "<.15").to("#cel-paisagem", {opacity: 1, duration: .35}, "<.15")
-       .to({}, {duration: .4});
     });
 
     /* por quê */
